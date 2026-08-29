@@ -1,0 +1,20 @@
+{% extends 'movie_app/base.html' %}
+
+{% block title %} All movies {% endblock %}
+
+{% block content %}
+
+    <h2>List of all movies</h2>
+    <ul>
+        {% for movie in movies %}
+            <li><a href="{{ movie.get_url }}">{{ movie.name }}</a></li>
+        {% endfor %}
+    </ul>
+
+<h3>Average budget - {{ agg.budget__avg}}</h3>
+<h3>Minimum rating - {{ agg.rating__min}}</h3>
+<h3>Total movies - {{ agg.id__count}}</h3>
+
+
+
+{% endblock %}

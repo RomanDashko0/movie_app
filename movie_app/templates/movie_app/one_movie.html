@@ -1,0 +1,25 @@
+{% extends 'movie_app/base.html' %}
+
+{% block title %} Info about the movie - {{ movie.name }} {% endblock %}
+
+{% block content %}
+
+    <h2>Info about the movie - {{ movie.name }}</h2>
+    <h3>Rating - {{ movie.rating }}</h3>
+    <h3>Budget - {{ movie.budget }}</h3>
+    <h3>Release Year - {{ movie.year|default:'Unknown' }}</h3>
+    <hr>
+    <h3>Information about the director</h3>
+    <h3>First Name {{ movie.director.first_name }}</h3>
+    <h3>Last Name {{ movie.director.last_name }}</h3>
+    <h3>Email {{ movie.director.director_email }}</h3>
+    <hr>
+    <h2>List of all actors</h2>
+    <ul>
+        {% for actor in movie.actors.all %}
+            <li>{{ actor }}</li>
+        {% endfor %}
+    </ul>
+
+
+{% endblock %}
